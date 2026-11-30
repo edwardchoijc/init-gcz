@@ -10,6 +10,8 @@ init git commitlint env — 基于 Conventional Commits 规范的 commit message
 
 ## 一键配置
 
+安装前请准备 Git、npm 和 Node.js 22.12.0 或更高版本。
+
 在需要配置的 git 项目根目录下执行：
 
 ```shell
