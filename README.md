@@ -18,7 +18,14 @@ init git commitlint env — 基于 Conventional Commits 规范的 commit message
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/edwardchoijc/init-gcz/HEAD/install.sh)"
 ```
 
-脚本会临时 clone 本仓库，把 `package.json`、`commitlint.config.js`、`.husky/` 复制到当前项目，合并 `.gitignore` 条目，安装依赖并启用 husky 钩子，最后自动清理临时目录。
+脚本会临时 clone 本仓库，把提交配置部署到当前项目，最后自动清理临时目录。普通仓库和 git worktree 均可使用。
+
+- 新增配置文件、依赖目录、lockfile、Husky 生成的钩子和覆盖备份的忽略规则会追加到项目的 `.gitignore`，保留原有内容，不重复添加相同规则。
+- 如果已有 `package.json`，脚本会保留它、打印需要合并的 `scripts`、`engines`、`devDependencies` 和 `config.commitizen`，并跳过自动执行 `npm install` 和 `npm run prepare`。合并时保留已有脚本命令和更严格的 Node.js 版本要求。
+- 其他配置文件内容不同时，会提示是否备份并覆盖，默认保留。内容相同则跳过。没有交互终端时保留原文件；符号链接也会保留，交由用户手动处理。
+- 没有现成的 `package.json` 且配置冲突均已解决时，脚本会自动安装依赖并启用 Husky。否则请按提示完成配置后执行 `npm install` 和 `npm run prepare`。
+
+Git 忽略规则只对未跟踪文件生效。已跟踪的配置文件经确认覆盖后，变更仍会显示在 `git status` 中；手动合并已有 `package.json` 的变更也会正常显示。
 
 ## 日常使用
 
